@@ -7,8 +7,11 @@ import { RouterExtensions } from '@nativescript/angular'
   standalone: false,
   selector: 'Products',
   templateUrl: './products.component.html',
+  styleUrls: ['./products.component.css'],
 })
+
 export class ProductsComponent implements OnInit {
+  
   constructor(private routerExtensions: RouterExtensions) {
   }
 
