@@ -11,6 +11,8 @@ import { NoticiasService } from '../domain/noticias.service'
 })
 export class SearchComponent implements OnInit {
 
+  resultados: Array<string>;
+
   constructor(public noticias: NoticiasService) {
     // Use the component constructor to inject providers.
   }
@@ -26,8 +28,11 @@ export class SearchComponent implements OnInit {
     sideDrawer.showDrawer()
   }
 
-  onItemTap(x): void
-  {
+  onItemTap(x): void {
     console.dir(x);
+  }
+
+  buscarAhora(s: string) {
+    this.resultados = this.noticias.buscar().filter((x) => x.indexOf(s) >= 0);
   }
 }
