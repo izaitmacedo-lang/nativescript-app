@@ -9,25 +9,32 @@
         <ListView class="list-group" [items]="productos">
             <ng-template let-x="item">
 
-                <GridLayout columns="auto, *, auto" rows="auto, auto, auto" backgroundColor="lightgray" margin="3">
+                <GridLayout columns="auto, *, *, *" rows="auto, auto, auto" backgroundColor="lightgray"
+                    margin="3">
 
                     <Image row="0" col="0" rowSpan="3" [src]="x.imagen" width="72" height="72" margin="3"
                         verticalAlignment="top">
                     </Image>
 
-                    <Label row="0" col="1" colSpan="2" [text]="x.nombre" textWrap="true" fontSize="20" margin="3">
+                    <Label row="0" col="1" colSpan="3" [text]="x.nombre" textWrap="true" fontSize="20" margin="3">
                     </Label>
 
-                    <Label row="1" col="1" [text]="x.descripcion" fontSize="14" margin="3">
+                    <Label row="1"  col="1" colSpan="2" [text]="x.descripcion" fontSize="14" margin="3">
                     </Label>
 
-                    <Label row="1" col="2" [text]="'$' + x.precio" color="#10C2B0" fontSize="14" margin="3">
+                    <Label row="1" col="3" [text]="'$' + x.precio" color="#10C2B0" fontSize="14" margin="3">
                     </Label>
 
-                    <Label row="2" col="1" class="fas" text="&#xf164;" color="green" fontSize="20" margin="3">
+                    <Label row="2" col="1" class="fas" text="&#xf164;" color="green" fontSize="20" margin="3" horizontalAlignment="center"
+                        (tap)="onLike(x)">
                     </Label>
 
-                    <Label row="2" col="2" class="fas" text="&#xf165;" color="red" fontSize="20" margin="3">
+                    <Label row="2" col="2" class="fas" text="&#xf303;" color="blue" fontSize="20" margin="3" horizontalAlignment="center"
+                        (tap)="onEdit(x)">
+                    </Label>
+
+                    <Label row="2" col="3" class="fas" text="&#xf165;" color="red" fontSize="20" margin="3" horizontalAlignment="center"
+                        (tap)="onDislike(x)">
                     </Label>
 
                 </GridLayout>

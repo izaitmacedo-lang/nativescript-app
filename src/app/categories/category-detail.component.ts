@@ -2,13 +2,16 @@ import { Component, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { RouterExtensions } from '@nativescript/angular'
 
+import * as dialogs from '@nativescript/core/ui/dialogs'
+import { Toasty } from '@triniwiz/nativescript-toasty'
+
 @Component({
     standalone: false,
     selector: 'CategoryDetail',
     templateUrl: './category-detail.component.html',
 })
 
-export class  CategoryDetailComponent implements OnInit {
+export class CategoryDetailComponent implements OnInit {
 
     nombre: string
 
@@ -16,24 +19,24 @@ export class  CategoryDetailComponent implements OnInit {
     nuevosProductos = []
 
     productosRopa = [
-    {
-        nombre: 'Camiseta',
-        descripcion: 'Algodón',
-        precio: 199,
-        imagen: 'res://arrow_2'
-    },
-    {
-        nombre: 'Pantalón',
-        descripcion: 'Mezclilla',
-        precio: 399,
-        imagen: 'res://arrow_2'
-    },
-    {
-        nombre: 'Sudadera',
-        descripcion: 'Manga larga',
-        precio: 499,
-        imagen: 'res://arrow_2'
-    }
+        {
+            nombre: 'Camiseta',
+            descripcion: 'Algodón',
+            precio: 199,
+            imagen: 'res://arrow_2'
+        },
+        {
+            nombre: 'Pantalón',
+            descripcion: 'Mezclilla',
+            precio: 399,
+            imagen: 'res://arrow_2'
+        },
+        {
+            nombre: 'Sudadera',
+            descripcion: 'Manga larga',
+            precio: 499,
+            imagen: 'res://arrow_2'
+        }
     ]
 
     productosElectronicos = [
@@ -117,10 +120,9 @@ export class  CategoryDetailComponent implements OnInit {
         },
     ]
 
-    constructor(private route: ActivatedRoute, private routerExtensions: RouterExtensions)
-     {
+    constructor(private route: ActivatedRoute, private routerExtensions: RouterExtensions) {
 
-        
+
     }
 
     ngOnInit(): void {
@@ -130,7 +132,7 @@ export class  CategoryDetailComponent implements OnInit {
             this.productos = this.productosRopa.slice()
             this.nuevosProductos = this.nuevosProductosRopa.slice()
 
-        }else if(this.nombre === 'Electrónica') {
+        } else if (this.nombre === 'Electrónica') {
             this.productos = this.productosElectronicos.slice()
             this.nuevosProductos = this.nuevosProductosElectronica.slice()
 
@@ -144,7 +146,7 @@ export class  CategoryDetailComponent implements OnInit {
         this.routerExtensions.back()
     }
 
-    onPull(e): void{
+    onPull(e): void {
         console.log('Iniciando actualización')
 
         const pullRefresh = e.object
@@ -160,7 +162,7 @@ export class  CategoryDetailComponent implements OnInit {
                 const producto = this.nuevosProductos[index]
 
                 this.productos = this.productos.concat(producto)
-                this.nuevosProductos.splice(index,1)// (posición de inicio, cuántos elementos se eliminan)
+                this.nuevosProductos.splice(index, 1)// (posición de inicio, cuántos elementos se eliminan)
 
                 console.log('Producto agregado: ' + producto.nombre)
                 console.log('Total de productos: ' + this.productos.length)
@@ -174,5 +176,59 @@ export class  CategoryDetailComponent implements OnInit {
 
             pullRefresh.refreshing = false
         }, 2000)
+    }
+
+    onLike(producto): void {
+        dialogs.alert({
+            title: "Valoración positiva",
+            message: "Te gusta " + producto.nombre,
+            okButtonText: "Aceptar"
+        })
+    }
+
+    onDislike(producto): void {
+        dialogs.alert({
+            title: "Valoración negativa",
+            message: "No te gusta " + producto.nombre,
+            okButtonText: "Aceptar"
+        })
+    }
+
+    onEdit(producto): void {
+        
+        let opciones = []
+
+        if(this.nombre === 'Ropa')
+        {
+            opciones = ['Aldogón', 'Poliestr', 'Lino']
+        }else if(this.nombre === "Electrónica")
+        {
+            opciones = ['USB', 'Bluetooht', 'Inalámbrico']
+        }else if (this.nombre === 'Alimentos')
+        {
+            opciones = ['Natural', 'Orgánico', 'Procesado']
+        }
+
+        dialogs.action("Editar descripción", "Cancelar", opciones)
+        .then((result) => {
+            console.log("Resultado: " + result);
+
+            if(result !== "Cancelar" && result !== producto.descripcion)
+            {
+                producto.descripcion = result
+                
+
+                const toast = new Toasty({
+                    text: "Producto editado. Actualiza el listado para ver los cambios."
+                })
+
+                toast.show()
+            }
+            
+
+                
+            
+            
+        })
     }
 }
