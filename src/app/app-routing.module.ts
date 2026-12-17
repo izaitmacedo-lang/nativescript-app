@@ -13,6 +13,10 @@ const routes: Routes = [
     loadChildren: () => import('~/app/browse/browse.module').then((m) => m.BrowseModule),
   },
   {
+  path: 'products',
+  loadChildren: () => import('~/app/products/products.module').then((m) => m.ProductsModule),
+  },
+  {
     path: 'search',
     loadChildren: () => import('~/app/search/search.module').then((m) => m.SearchModule),
   },
