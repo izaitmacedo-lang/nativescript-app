@@ -26,6 +26,18 @@
           <Label col="1" text="Products" class="p-r-10"></Label>
         </GridLayout>
 
+        //Categorias--------------------------------
+        <GridLayout columns="auto, *" class="nt-drawer__list-item" [class.-selected]="isComponentSelected('/categories')" 
+         (tap)="onNavItemTap('/categories')">
+
+          <Label col="0" text="&#xf07b;" class="nt-icon fas">
+          </Label>
+
+          <Label col="1" text="Categories" class="p-r-10">
+          </Label>
+
+        </GridLayout>
+
         <GridLayout columns="auto, *" class="nt-drawer__list-item" [class.-selected]="isComponentSelected('/search')"
           (tap)="onNavItemTap('/search')">
           <Label col="0" text="&#xf002;" class="nt-icon fas"></Label>
