@@ -1,7 +1,41 @@
 <ActionBar title="Category Detail"></ActionBar>
 
-<StackLayout>
-    <Label [text]="nombre" textAlignment="center" style="font-size: 24"></Label>
+<GridLayout rows="auto, *, auto">
 
-    <Button text="Go back" (tap)="goBack()"></Button>
-</StackLayout>
+    <Label row="0" [text]="nombre" textAlignment="center" style="font-size: 24">
+    </Label>
+
+    <PullToRefresh row="1" (refresh)="onPull($event)">
+        <ListView class="list-group" [items]="productos">
+            <ng-template let-x="item">
+
+                <GridLayout columns="auto, *, auto" rows="auto, auto, auto" backgroundColor="lightgray" margin="3">
+
+                    <Image row="0" col="0" rowSpan="3" [src]="x.imagen" width="72" height="72" margin="3"
+                        verticalAlignment="top">
+                    </Image>
+
+                    <Label row="0" col="1" colSpan="2" [text]="x.nombre" textWrap="true" fontSize="20" margin="3">
+                    </Label>
+
+                    <Label row="1" col="1" [text]="x.descripcion" fontSize="14" margin="3">
+                    </Label>
+
+                    <Label row="1" col="2" [text]="'$' + x.precio" color="#10C2B0" fontSize="14" margin="3">
+                    </Label>
+
+                    <Label row="2" col="1" class="fas" text="&#xf164;" color="green" fontSize="20" margin="3">
+                    </Label>
+
+                    <Label row="2" col="2" class="fas" text="&#xf165;" color="red" fontSize="20" margin="3">
+                    </Label>
+
+                </GridLayout>
+
+            </ng-template>
+        </ListView>
+    </PullToRefresh>
+
+    <Button row="2" text="Go back" (tap)="goBack()"></Button>
+
+</GridLayout>
