@@ -5,9 +5,20 @@ import { Component, EventEmitter, Output } from "@angular/core";
     selector: "SearchForm",
     //moduleId: module.id, --- deprecado
     template: `
-        <TextField [(ngModel)]="textFieldValue" hint="Ingresar texto..."></TextField>
-        <Button text="Buscar" (tap)="onButtonTap()"></Button>
-             `
+        <FlexboxLayout flexDirection="row">
+          <TextField #texto="ngModel"
+            [(ngModel)]="textFieldValue"
+            hint="Ingresar texto..."
+            required
+            [minlen] = "4">
+          </TextField>
+
+         <Label *ngIf="texto.hasError('required')" text="*"></Label>
+          <Label *ngIf="texto.hasError('minlen')" text="Mínimo 4 caracteres"></Label>
+        </FlexboxLayout>
+
+        <Button text="Buscar!" (tap)="onButtonTap()" *ngIf="texto.valid"></Button>
+        `
 })
 
 
@@ -18,7 +29,7 @@ export class SearchFormComponent {
 
     onButtonTap(): void {
         console.log(this.textFieldValue);
-        if (this.textFieldValue.length > 2) {
+        if (this.textFieldValue.length >= 4) {
             this.search.emit(this.textFieldValue);
         }
     }
