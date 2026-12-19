@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { RouterExtensions } from '@nativescript/angular'
+import { ProductEditService } from './product-edit.service'
 
 import * as dialogs from '@nativescript/core/ui/dialogs'
 import { Toasty } from '@triniwiz/nativescript-toasty'
@@ -120,7 +121,7 @@ export class CategoryDetailComponent implements OnInit {
         },
     ]
 
-    constructor(private route: ActivatedRoute, private routerExtensions: RouterExtensions) {
+    constructor(private route: ActivatedRoute, private routerExtensions: RouterExtensions, private productEditService: ProductEditService) {
 
 
     }
@@ -195,40 +196,40 @@ export class CategoryDetailComponent implements OnInit {
     }
 
     onEdit(producto): void {
-        
+
         let opciones = []
 
-        if(this.nombre === 'Ropa')
-        {
+        if (this.nombre === 'Ropa') {
             opciones = ['Aldogón', 'Poliestr', 'Lino']
-        }else if(this.nombre === "Electrónica")
-        {
+        } else if (this.nombre === "Electrónica") {
             opciones = ['USB', 'Bluetooht', 'Inalámbrico']
-        }else if (this.nombre === 'Alimentos')
-        {
+        } else if (this.nombre === 'Alimentos') {
             opciones = ['Natural', 'Orgánico', 'Procesado']
         }
 
+        opciones.push('Edición manual')
+
+
         dialogs.action("Editar descripción", "Cancelar", opciones)
-        .then((result) => {
-            console.log("Resultado: " + result);
+            .then((result) => {
 
-            if(result !== "Cancelar" && result !== producto.descripcion)
-            {
-                producto.descripcion = result
-                
+                console.log("Resultado : " + result);
 
-                const toast = new Toasty({
-                    text: "Producto editado. Actualiza el listado para ver los cambios."
-                })
+                if (result === "Edición manual") {
+                    this.productEditService.productoSeleccionado = producto
 
-                toast.show()
-            }
-            
+                    this.routerExtensions.navigate(['/categories/edit'])
+                }
+                else if (result !== "Cancelar" && result !== producto.descripcion) {
+                    producto.descripcion = result
 
-                
-            
-            
-        })
+
+                    const toast = new Toasty({
+                        text: "Producto editado. Actualiza el listado para ver los cambios."
+                    })
+
+                    toast.show()
+                }
+            })
     }
 }

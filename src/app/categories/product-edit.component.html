@@ -1,0 +1,27 @@
+<ActionBar title="Edit Product"></ActionBar>
+
+<StackLayout>
+
+    <Label text="Editar producto" textAlignment="center" fontSize="24">
+    </Label>
+
+    <Label text="Nombre"></Label>
+
+    <TextField [(ngModel)]="nombre" hint="Nombre del producto" required #nombreField="ngModel">
+    </TextField>
+
+    <Label text="El nombre es obligatorio" color="red" *ngIf="nombreField.errors?.required">
+    </Label>
+
+    <Label text="Descripción"></Label>
+
+    <TextField [(ngModel)]="descripcion" hint="Descripción del producto">
+    </TextField>
+
+    <Button text="Guardar" (tap)="guardar()" *ngIf="nombreField.valid">
+    </Button>
+
+    <Button text="Cancelar" (tap)="goBack()">
+    </Button>
+
+</StackLayout>

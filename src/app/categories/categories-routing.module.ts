@@ -4,10 +4,12 @@ import { NativeScriptRouterModule } from '@nativescript/angular'
 
 import { CategoriesComponent } from './categories.component'
 import { CategoryDetailComponent } from './category-detail.component'
+import { ProductEditComponent } from './product-edit.component'
 
 const routes: Routes = [
     {path: '' , component: CategoriesComponent    },
-     {path: 'detail/:nombre' , component: CategoryDetailComponent},
+    {path: 'detail/:nombre' , component: CategoryDetailComponent},
+    {path: 'edit' , component: ProductEditComponent},
 ]
 
 @NgModule({
