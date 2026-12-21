@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core'
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
-import { Application } from '@nativescript/core'
+import { Application, Color, View } from '@nativescript/core'
 
 import { NoticiasService } from '../domain/noticias.service'
 
@@ -12,6 +12,8 @@ import { NoticiasService } from '../domain/noticias.service'
 export class SearchComponent implements OnInit {
 
   resultados: Array<string>;
+
+  @ViewChild("layout") layout: ElementRef;
 
   constructor(public noticias: NoticiasService) {
     // Use the component constructor to inject providers.
@@ -34,5 +36,25 @@ export class SearchComponent implements OnInit {
 
   buscarAhora(s: string) {
     this.resultados = this.noticias.buscar().filter((x) => x.indexOf(s) >= 0);
+
+    const layout = <View> this.layout.nativeElement;
+
+    layout.animate({
+      backgroundColor: new Color("blue"),
+      duration: 300,
+      delay: 150
+    }).then(() => layout.animate({
+       backgroundColor: new Color("white"),
+      duration: 300,
+      delay: 150
+    })).then(() => layout.animate({
+      opacity: 0.5,
+      duration: 300,
+      delay: 150
+    })).then(() => layout.animate({
+      opacity: 1,
+      duration: 300,
+      delay: 150
+    }))
   }
 }
