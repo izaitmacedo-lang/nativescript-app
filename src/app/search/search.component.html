@@ -17,7 +17,7 @@
   <ListView class="list-group" [items]="this.resultados" (itemTap)="onItemTap($event)" style="height:1250px">
     <ng-template let-x="item">
       <FlexboxLayout flexDirection="row" class="list-group-item">
-        <Image src="res://arrow_2" class="thumb img-circle"></Image>
+        <Image src="res://arrow_2" class="thumb img-circle" (longPress)="onLongPress($any($event), x)"></Image>
         <Label [text]="x" class="list-group-item-heading" verticalAlignment="center" style="width: 60%"></Label>
       </FlexboxLayout>
     </ng-template>
