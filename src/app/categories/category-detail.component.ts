@@ -30,13 +30,13 @@ export class CategoryDetailComponent implements OnInit {
             nombre: 'Pantalón',
             descripcion: 'Mezclilla',
             precio: 399,
-            imagen: 'res://arrow_2'
+            imagen: 'https://img.magnific.com/foto-gratis/hombre-vestido-pantalones-marrones-cerca_53876-102239.jpg?semt=ais_hybrid&w=740&q=80'
         },
         {
             nombre: 'Sudadera',
             descripcion: 'Manga larga',
             precio: 499,
-            imagen: 'res://arrow_2'
+            imagen: '~/images/sudadera.png'
         }
     ]
 
